@@ -1,190 +1,348 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rain — the desktop music player</title>
-<meta name="description" content="Rain is a fast, beautiful, polished music player for Windows: synced lyrics, 10-band equalizer, fullscreen stage, Discord presence. Free.">
-<meta name="theme-color" content="#050608">
-<link rel="icon" type="image/png" href="/assets/img/icon.png">
-<link rel="apple-touch-icon" href="/assets/img/icon.png">
-<meta property="og:title" content="Rain — the desktop music player">
-<meta property="og:description" content="Fast, beautiful and polished. Synced lyrics, equalizer, fullscreen stage, Discord presence. Free for Windows.">
-<meta property="og:image" content="https://tryrain.fun/assets/img/welcome.png">
+<title>Rain · Music player for Windows</title>
+<meta name="description" content="Rain is a free music player for Windows with word-synced lyrics, a fullscreen stage for your covers and a 10-band equalizer. No account, no ads.">
+<meta name="theme-color" content="#050a1a">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rain · Music player for Windows">
+<meta property="og:description" content="Word-synced lyrics, a fullscreen stage and a 10-band equalizer. Free, no account, no ads.">
+<meta property="og:image" content="https://tryrain.fun/assets/img/og.png">
 <meta property="og:url" content="https://tryrain.fun/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/demo.css">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=3">
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.rainReady)document.documentElement.classList.remove('js')},4000)</script>
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.160-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.340 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></symbol>
-  <symbol id="i-mark" viewBox="0 0 32 32" fill="none" stroke-width="2.6" stroke-linecap="round"><line x1="8.16" y1="12.30" x2="7.44" y2="15.50"/><line x1="12.86" y1="10.50" x2="10.94" y2="19.10"/><line x1="17.70" y1="8.40" x2="14.30" y2="23.60" style="stroke:var(--mk-hi,#cfe0ff)"/><line x1="20.78" y1="13.40" x2="19.22" y2="20.40"/><line x1="24.25" y1="16.80" x2="23.75" y2="19.00"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="mark" viewBox="0 0 128 128"><g fill="none" stroke="currentColor" stroke-width="19.3" stroke-linecap="round"><line x1="16.06" y1="60.99" x2="20.04" y2="43.13"/><line x1="36.03" y1="81.59" x2="46.91" y2="32.69"/><line x1="55.24" y1="107.32" x2="74.54" y2="20.64"/><line x1="83.32" y1="88.88" x2="92.10" y2="49.44"/><line x1="109.26" y1="80.82" x2="111.94" y2="68.82"/></g></symbol>
+  <symbol id="i-win" viewBox="0 0 16 16"><path fill="currentColor" d="M0 2.2 6.5 1.3v6.2H0zM7.3 1.2 16 0v7.5H7.3zM0 8.5h6.5v6.2L0 13.8zM7.3 8.5H16V16l-8.7-1.2z"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 16 16"><path d="M8 2v8.5m0 0L4.5 7M8 10.5 11.5 7M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 16 16"><path d="M2.5 2.5h5.2l5.8 5.8-5.2 5.2-5.8-5.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="5.4" cy="5.4" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-discord" viewBox="0 0 24 24"><path fill="currentColor" d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.87-.61 1.25a18.3 18.3 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.7 19.7 0 0 0-4.89 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .09-.03c.46-.63.87-1.3 1.22-1.99a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.89.08.08 0 0 1-.01-.13l.37-.29a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08.01l.37.29a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.89a.08.08 0 0 0-.04.11c.36.7.77 1.36 1.22 1.99a.08.08 0 0 0 .09.03 19.8 19.8 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.09-2.15-2.42s.95-2.42 2.15-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.95 2.42-2.16 2.42z"/></symbol>
 </svg>
 
-<header class="nav" id="nav">
-  <div class="nav-in">
-    <a class="logo" href="#top"><svg width="24" height="24"><use href="#i-mark"/></svg>Rain</a>
-    <nav class="links">
-      <a href="#demo"><span lang="fr">Démo</span><span lang="en">Demo</span></a>
-      <a href="#features"><span lang="fr">Fonctionnalités</span><span lang="en">Features</span></a>
-      <a href="#installer"><span lang="fr">Installer</span><span lang="en">Install</span></a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <div class="lang" role="group" aria-label="Language"><button data-set="fr">FR</button><button data-set="en">EN</button></div>
-    <a class="btn sm" href="https://github.com/neizsql/rain/releases/latest/download/RainSetup.exe"><svg><use href="#i-dl"/></svg><span lang="fr">Télécharger</span><span lang="en">Download</span></a>
+<canvas id="rain" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Rain, back to top"><svg><use href="#mark"/></svg>Rain</a>
+    <div class="nav-mid">
+      <nav class="island" aria-label="Sections">
+        <a href="#features">Features</a>
+        <a href="#tour">Tour</a>
+        <a href="#install">Install</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="island island-link" href="https://github.com/neizsql/rain" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>GitHub</a>
+    </div>
+    <a class="island island-link nav-dl" href="https://github.com/neizsql/rain/releases/latest/download/RainSetup.exe"><svg><use href="#i-dl"/></svg>Download</a>
   </div>
 </header>
 
 <main id="top">
-  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="grid-bg" aria-hidden="true"></div>
 
   <section class="hero">
+    <div class="glow" aria-hidden="true"><i></i><i></i></div>
     <div class="wrap">
-      <a class="chip fade" href="https://github.com/neizsql/rain/releases" target="_blank" rel="noopener"><i></i><b id="ver">v2.0</b><span lang="fr">est disponible</span><span lang="en">is out</span><span class="go"><span lang="fr">Nouveautés</span><span lang="en">What's new</span><svg width="14" height="14"><use href="#i-arrow"/></svg></span></a>
-      <h1 class="wide">
-        <span lang="fr"><span class="w" style="animation-delay:.1s">Ta</span> <span class="w" style="animation-delay:.2s">musique,</span><br><span class="w b" style="animation-delay:.34s">sublimée.</span></span>
-        <span lang="en"><span class="w" style="animation-delay:.1s">Your</span> <span class="w" style="animation-delay:.2s">music,</span><br><span class="w b" style="animation-delay:.34s">elevated.</span></span>
-      </h1>
-      <p class="sub fade" style="animation-delay:.55s">
-        <span lang="fr">Rain est un lecteur de musique pour Windows, rapide, beau et soigné jusqu'au moindre pixel. Paroles synchronisées, son réglé au millimètre, scène plein écran.</span>
-        <span lang="en">Rain is a music player for Windows: fast, beautiful and polished down to the last pixel. Synced lyrics, finely tuned sound, a fullscreen stage.</span>
-      </p>
-      <div class="cta fade" style="animation-delay:.7s">
-        <a class="btn" href="https://github.com/neizsql/rain/releases/latest/download/RainSetup.exe"><svg><use href="#i-dl"/></svg><span lang="fr">Télécharger pour Windows</span><span lang="en">Download for Windows</span><small class="size">.exe</small></a>
-        <a class="ghost" href="https://github.com/neizsql/rain" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>GitHub</a>
+      <h1 data-reveal>Your music, with every<br>word in time.</h1>
+      <p class="lead" data-reveal style="--d:.06s">Word-synced lyrics, a fullscreen stage for your covers, a 10-band equalizer and Discord presence. Free, with no account and no ads.</p>
+      <div class="actions" data-reveal style="--d:.12s">
+        <a class="btn btn-primary" href="https://github.com/neizsql/rain/releases/latest/download/RainSetup.exe"><svg><use href="#i-win"/></svg>Download for Windows</a>
+        <a class="btn btn-outline" href="https://github.com/neizsql/rain" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>GitHub</a>
+        <a class="btn btn-outline" href="https://github.com/neizsql/rain/releases" target="_blank" rel="noopener"><svg><use href="#i-tag"/></svg>Release<span class="btn-sep"></span><span class="btn-dim" data-version>v2.0</span></a>
       </div>
-      <div class="meta fade" style="animation-delay:.85s"><span lang="fr">Gratuit</span><span lang="en">Free</span><i></i><span>Windows 10 / 11</span><i></i><span lang="fr">Sans compte</span><span lang="en">No account</span><i></i><span lang="fr">Mises à jour automatiques</span><span lang="en">Automatic updates</span></div>
     </div>
-    <div class="demo" id="demo"></div>
-  </section>
-
-  <section id="features">
-    <div class="wrap">
-      <div class="head rv">
-        <span class="eyebrow"><span lang="fr">Fonctionnalités</span><span lang="en">Features</span></span>
-        <h2 class="wide"><span lang="fr">Tout ce qu'il faut. <em>Rien de trop.</em></span><span lang="en">Everything you need. <em>Nothing you don't.</em></span></h2>
-        <p><span lang="fr">Chaque écran a été pensé pour être beau et rapide, du premier lancement à la millième écoute.</span><span lang="en">Every screen is built to be beautiful and fast, from the first launch to the thousandth play.</span></p>
-      </div>
-
-      <div class="bento">
-        <div class="tile s7 r2 lyr rv">
-          <div class="tx"><h3><span lang="fr">Paroles synchronisées</span><span lang="en">Synced lyrics</span></h3><p><span lang="fr">Ligne par ligne, au rythme exact du morceau. En panneau ou en plein écran, avec un décalage réglable.</span><span lang="en">Line by line, perfectly in time. In a side panel or fullscreen, with adjustable offset.</span></p></div>
-          <div class="vis"><div class="tl-ly"><div class="in" id="lyr"></div></div></div>
-        </div>
-        <div class="tile s5 rv">
-          <div class="tx"><h3><span lang="fr">Le son en main</span><span lang="en">Sound in your hands</span></h3><p><span lang="fr">Égaliseur 10 bandes, préréglages, basses renforcées, fondu enchaîné et limiteur.</span><span lang="en">10-band equalizer, presets, bass boost, crossfade and limiter.</span></p></div>
-          <div class="vis"><div class="eqv"><svg viewBox="0 0 400 140" preserveAspectRatio="none"><defs><linearGradient id="eqf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b80ff" stop-opacity=".45"/><stop offset="1" stop-color="#4b80ff" stop-opacity="0"/></linearGradient></defs><g id="eqTicks"></g><path id="eqA" fill="url(#eqf)"/><path id="eqL" fill="none" stroke="#8fb3ff" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg><div class="eqk" id="eqK"></div></div></div>
-        </div>
-        <div class="tile s5 rv" id="stgTile">
-          <div class="tx"><h3><span lang="fr">Scène plein écran</span><span lang="en">Fullscreen stage</span></h3><p><span lang="fr">Pochette en 3D aux couleurs de l'album, avec pluie, aura, particules ou barres.</span><span lang="en">3D cover art in the album's colours, with rain, aura, particles or bars.</span></p></div>
-          <div class="vis stg"><span class="glow"></span><div class="cov" id="stgCov"></div></div>
-        </div>
-        <div class="tile rv">
-          <div class="tx"><h3><span lang="fr">Présence Discord</span><span lang="en">Discord presence</span></h3><p><span lang="fr">Tes amis voient ce que tu écoutes, avec la pochette.</span><span lang="en">Your friends see what you're playing, cover included.</span></p></div>
-          <div class="vis"><div class="dc"><span class="av"><svg viewBox="0 0 32 32"><use href="#i-mark"/></svg></span><small><span lang="fr">ÉCOUTE RAIN</span><span lang="en">LISTENING TO RAIN</span></small><div class="r"><div class="c"></div><div style="flex:1;min-width:0"><b>Afterglow</b><span><span lang="fr">par</span><span lang="en">by</span> Orion Sky</span><div class="pg"><i></i></div></div></div></div></div>
-        </div>
-        <div class="tile rv">
-          <div class="tx"><h3><span lang="fr">Quatre thèmes</span><span lang="en">Four themes</span></h3><p><span lang="fr">Béton, Nuit, Brume, Papier, et ton propre fond d'écran.</span><span lang="en">Concrete, Night, Mist, Paper, and your own wallpaper.</span></p></div>
-          <div class="vis"><div class="ths2" id="ths2">
-            <div style="background:#0c0d0f"><i style="background:#16171a"></i><span><i style="background:#8fb3ff;width:60%"></i><i style="background:#16171a"></i><i style="background:#16171a;width:70%"></i></span></div>
-            <div style="background:#070a13"><i style="background:#0f1526"></i><span><i style="background:#8fb3ff;width:60%"></i><i style="background:#0f1526"></i><i style="background:#0f1526;width:70%"></i></span></div>
-            <div style="background:#16181d"><i style="background:#22252c"></i><span><i style="background:#a9b8d6;width:60%"></i><i style="background:#22252c"></i><i style="background:#22252c;width:70%"></i></span></div>
-            <div style="background:#f2f0eb"><i style="background:#e3e0d8"></i><span><i style="background:#2f6bff;width:60%"></i><i style="background:#e3e0d8"></i><i style="background:#e3e0d8;width:70%"></i></span></div>
-          </div></div>
-        </div>
-        <div class="tile rv">
-          <div class="tx"><h3><span lang="fr">Qualité maximale</span><span lang="en">Studio quality</span></h3><p><span lang="fr">Détection Lossless et Hi-Res, tous les formats courants.</span><span lang="en">Lossless and Hi-Res detection, every common format.</span></p></div>
-          <div class="vis"><span class="bign">Hi-Res</span><div class="fmt"><span class="hi">FLAC</span><span class="hi">ALAC</span><span>WAV</span><span>AIFF</span><span>MP3</span><span>OGG</span><span>Opus</span><span>M4A</span></div></div>
-        </div>
-        <div class="tile s6 rv">
-          <div class="tx"><h3><span lang="fr">Toujours à jour</span><span lang="en">Always up to date</span></h3><p><span lang="fr">Rain télécharge ses mises à jour en arrière-plan. Un clic, et c'est installé.</span><span lang="en">Rain downloads updates in the background. One click and it's installed.</span></p></div>
-          <div class="vis"><div class="upd2"><div class="toast" id="toast"><svg class="ring" viewBox="0 0 40 40"><circle class="bg" cx="20" cy="20" r="17"/><circle class="fg" id="ringFg" cx="20" cy="20" r="17"/></svg><div><b id="tTitle"></b><small id="tSub"></small></div><span class="rs"><span lang="fr">Redémarrer</span><span lang="en">Restart</span></span></div></div></div>
-        </div>
-        <div class="tile s6 rv">
-          <div class="tx"><h3><span lang="fr">Trois langues</span><span lang="en">Three languages</span></h3><p><span lang="fr">Français, anglais et russe, choisi dès le premier lancement.</span><span lang="en">French, English and Russian, picked on first launch.</span></p></div>
-          <div class="vis"><div class="hello" id="hello"><div><small>FR</small><b>Bonjour</b></div><div><small>EN</small><b>Hello</b></div><div><small>RU</small><b>Привет</b></div></div></div>
-        </div>
-      </div>
+    <div class="wrap wrap-shot">
+      <figure class="frame" data-reveal style="--d:.18s">
+        <img src="assets/img/home.webp" width="1309" height="857" alt="Rain home screen with daily mixes, liked songs and recently played albums">
+      </figure>
     </div>
   </section>
 
-  <section class="numsec">
+  <section class="section" id="features">
     <div class="wrap">
-      <div class="nums rv">
-        <div><b>0 €</b><span lang="fr">Gratuit, pour de vrai</span><span lang="en">Free, for real</span></div>
-        <div><b>0</b><span lang="fr">Publicité</span><span lang="en">Ads</span></div>
-        <div><b>0</b><span lang="fr">Compte à créer</span><span lang="en">Accounts to create</span></div>
+      <header class="head" data-reveal>
+        <span class="tag">/features</span>
+        <h2>Lyrics, sound and visuals.<br>All in time with the track.</h2>
+        <p>A player built around your library: lyrics that follow the voice, a stage for your covers and an equalizer that stays out of the way.</p>
+      </header>
+
+      <div class="fgrid" data-reveal>
+
+        <article class="fcell f-40">
+          <div class="mock mock-lyrics">
+            <div class="card lyr-card">
+              <div class="lyr" id="lyr" aria-hidden="true"><div class="lyr-track"></div></div>
+            </div>
+            <div class="card sync-card">
+              <span class="mono-label">Lyrics sync</span>
+              <div class="sync" role="group" aria-label="Lyrics sync demo">
+                <button type="button" data-sync="-1" aria-label="Earlier">&minus;</button>
+                <span class="mono" id="syncVal">0.0s</span>
+                <button type="button" data-sync="1" aria-label="Later">+</button>
+              </div>
+              <span class="chip-out">Word by word</span>
+            </div>
+          </div>
+          <div class="fcap">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>
+            <h3>Lyrics that follow the voice,<br>one word at a time.</h3>
+          </div>
+        </article>
+
+        <article class="fcell f-60">
+          <div class="mock mock-search">
+            <div class="search-bar mono"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>search artists, songs, albums</div>
+            <div class="card q-card">
+              <span class="mono-label">Streaming quality</span>
+              <div class="q-row on"><span>Opus 160 kbps</span><i class="radio"></i></div>
+              <div class="q-row"><span>AAC 128 kbps</span><i class="radio"></i></div>
+              <div class="q-meter"><i></i></div>
+            </div>
+            <ul class="results mono" aria-hidden="true">
+              <li><span class="k">artist</span><b class="c1">Cults</b></li>
+              <li><span class="k">track</span><b class="c2">Arctic Monkeys</b>Do I Wanna Know?</li>
+              <li><span class="k">album</span><b class="c3">Ptite Soeur</b>KAYFABE CHIMERA</li>
+              <li><span class="k">track</span><b class="c1">Cigarettes After Sex</b>Apocalypse</li>
+              <li><span class="k">track</span><b class="c4">TV Girl</b>Lovers Rock</li>
+              <li><span class="k">artist</span><b class="c2">Sia</b></li>
+            </ul>
+          </div>
+          <div class="fcap">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.4 3.5 5.2 3.5 8.5s-1.2 6.1-3.5 8.5c-2.3-2.4-3.5-5.2-3.5-8.5S9.7 5.9 12 3.5z"/></svg>
+            <h3>Search any artist. Streams<br>go up to Opus 160 kbps.</h3>
+          </div>
+        </article>
+
+        <article class="fcell f-60">
+          <div class="mock mock-stage">
+            <div class="card stage" id="stage">
+              <canvas id="stageCanvas" aria-hidden="true"></canvas>
+              <div class="stage-cover" id="stageCover"><img src="assets/img/cover.webp" width="320" height="320" alt=""></div>
+              <div class="stage-ui">
+                <div class="seg" role="radiogroup" aria-label="Visualizer">
+                  <button type="button" role="radio" data-viz="rain" aria-checked="true">Rain</button>
+                  <button type="button" role="radio" data-viz="aura" aria-checked="false">Aura</button>
+                  <button type="button" role="radio" data-viz="particles" aria-checked="false">Particles</button>
+                  <button type="button" role="radio" data-viz="bars" aria-checked="false">Bars</button>
+                  <button type="button" role="radio" data-viz="none" aria-checked="false">None</button>
+                </div>
+                <div class="seg" role="radiogroup" aria-label="Frame rate">
+                  <button type="button" role="radio" data-fps="15" aria-checked="false">15</button>
+                  <button type="button" role="radio" data-fps="30" aria-checked="false">30</button>
+                  <button type="button" role="radio" data-fps="60" aria-checked="true">60 fps</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="fcap">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></svg>
+            <h3>A fullscreen stage with rain,<br>aura, particles or bars.</h3>
+          </div>
+        </article>
+
+        <article class="fcell f-40">
+          <div class="mock mock-discord">
+            <div class="card dc">
+              <div class="dc-label"><svg><use href="#i-discord"/></svg>Listening to Rain</div>
+              <div class="dc-body">
+                <div class="dc-art"><img src="assets/img/cover.webp" width="320" height="320" alt=""><span class="dc-badge"><svg><use href="#mark"/></svg></span></div>
+                <div class="dc-meta">
+                  <b>GLAMROCK CENTIPEDE</b>
+                  <span>by Ptite Soeur</span>
+                  <span>on KAYFABE CHIMERA</span>
+                </div>
+              </div>
+              <div class="dc-time mono"><span id="dcNow">0:58</span><span class="dc-bar"><i id="dcBar"></i></span><span>3:02</span></div>
+            </div>
+            <div class="card pill-card"><span>Discord presence</span><i class="switch"></i></div>
+          </div>
+          <div class="fcap">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg>
+            <h3>Friends on Discord see<br>what you're playing.</h3>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="dgrid" id="details" data-reveal>
+        <div class="ditem">
+          <h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>10-band equalizer</h4>
+          <p>Presets, bass boost, crossfade and a limiter, all under Sound.</p>
+        </div>
+        <div class="ditem">
+          <h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 10.5A7.7 7.7 0 0 0 5.6 7.2L4.5 8.5M4.5 4.5v4h4M4.5 13.5a7.7 7.7 0 0 0 13.9 3.3l1.1-1.3M19.5 19.5v-4h-4"/></svg>Updates on its own</h4>
+          <p>Rain checks at launch and every four hours, then installs when you restart or close it.</p>
+        </div>
+        <div class="ditem">
+          <h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h9M8.5 3.5v2M11 5.5c-.8 3.8-3.2 6.6-6.5 8M6.5 8.5c1.2 2.2 3 3.9 5 5M12.5 20.5l4-9 4 9M14 17h5"/></svg>Three languages</h4>
+          <p>English, French and Russian. You choose on first launch.</p>
+        </div>
+        <div class="ditem">
+          <h4><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17" fill="currentColor" stroke="none" opacity=".35"/></svg>Four themes</h4>
+          <p>Concrete, Night, Mist and Paper, or your own wallpaper behind everything.</p>
+        </div>
+        <div class="ditem">
+          <h4><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="12" width="6.5" height="4.5" rx="1"/></svg>Mini player</h4>
+          <p>Shrink Rain to a small window and keep working.</p>
+        </div>
+        <div class="ditem">
+          <h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19 6v5.5c0 4.2-3 7.7-7 9-4-1.3-7-4.8-7-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>No account, no ads</h4>
+          <p>Open it and play. There is nothing to sign up for.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="installer">
+  <section class="section" id="tour">
     <div class="wrap">
-      <div class="head rv">
-        <span class="eyebrow"><span lang="fr">Installer</span><span lang="en">Install</span></span>
-        <h2 class="wide"><span lang="fr">Prêt en dix secondes.</span><span lang="en">Ready in ten seconds.</span></h2>
-        <p><span lang="fr">Aucun droit administrateur. Installé une fois, Rain se met à jour tout seul.</span><span lang="en">No admin rights needed. Install it once and Rain keeps itself up to date.</span></p>
-      </div>
-      <div class="steps">
-        <div class="step rv"><span class="n">1</span><h3><span lang="fr">Télécharge</span><span lang="en">Download</span></h3><p><span lang="fr">Récupère <code>RainSetup.exe</code> en un clic.</span><span lang="en">Grab <code>RainSetup.exe</code> in one click.</span></p></div>
-        <div class="step rv" style="transition-delay:.08s"><span class="n">2</span><h3><span lang="fr">Double-clique</span><span lang="en">Double-click</span></h3><p><span lang="fr">Clique sur « Installer ». Quelques secondes, c'est tout.</span><span lang="en">Hit “Install”. A few seconds, that's it.</span></p></div>
-        <div class="step rv" style="transition-delay:.16s"><span class="n">3</span><h3><span lang="fr">Écoute</span><span lang="en">Listen</span></h3><p><span lang="fr">Dépose ton dossier de musique, Rain fait le reste.</span><span lang="en">Drop in your music folder, Rain does the rest.</span></p></div>
-      </div>
-      <div class="note rv">
-        <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z M12 8v5M12 16.5v.01"/></svg>
-        <div><span lang="fr"><strong>« Windows a protégé votre ordinateur » ?</strong> Rain n'est pas encore signé numériquement. Clique sur <strong>Informations complémentaires</strong> puis <strong>Exécuter quand même</strong>.</span><span lang="en"><strong>“Windows protected your PC”?</strong> Rain isn't code-signed yet. Click <strong>More info</strong>, then <strong>Run anyway</strong>.</span></div>
+      <header class="head head-center" data-reveal>
+        <span class="tag">/tour</span>
+        <h2>Have a look inside</h2>
+        <p>Screenshots straight from the app, nothing retouched.</p>
+      </header>
+      <div class="tour" data-reveal>
+        <div class="island tabs" role="tablist" aria-label="Screens">
+          <button type="button" role="tab" id="t-home" aria-controls="p-tour" aria-selected="true">Home</button>
+          <button type="button" role="tab" id="t-lyrics" aria-controls="p-tour" aria-selected="false">Lyrics</button>
+          <button type="button" role="tab" id="t-artist" aria-controls="p-tour" aria-selected="false">Artist</button>
+          <button type="button" role="tab" id="t-settings" aria-controls="p-tour" aria-selected="false">Settings</button>
+        </div>
+        <p class="tour-cap" id="tourCap">Daily mixes, liked songs and recent plays, with a weekly recap in the greeting.</p>
+        <figure class="frame tour-frame" id="p-tour" role="tabpanel" aria-labelledby="t-home">
+          <img class="on" src="assets/img/home.webp" width="1309" height="857" alt="Home screen" loading="lazy">
+          <img src="assets/img/lyrics.webp" width="1308" height="845" alt="Full screen lyrics with the current line in focus" loading="lazy">
+          <img src="assets/img/artist.webp" width="1304" height="849" alt="Artist page for Cults with top songs and latest release" loading="lazy">
+          <img src="assets/img/settings.webp" width="1316" height="849" alt="Full screen settings with visualizer, frame rate and lyric options" loading="lazy">
+        </figure>
       </div>
     </div>
   </section>
 
-  <section id="faq">
+  <section class="section" id="install">
     <div class="wrap">
-      <div class="head c rv"><span class="eyebrow">FAQ</span><h2 class="wide"><span lang="fr">Questions.</span><span lang="en">Questions.</span></h2></div>
-      <div class="faq rv">
-        <details><summary><span lang="fr">Rain est gratuit ?</span><span lang="en">Is Rain free?</span><i></i></summary><div class="ans"><div><p><span lang="fr">Oui, entièrement. Pas de compte, pas de pub, pas d'abonnement.</span><span lang="en">Yes, completely. No account, no ads, no subscription.</span></p></div></div></details>
-        <details><summary><span lang="fr">Ça marche sur Mac ou Linux ?</span><span lang="en">Does it run on Mac or Linux?</span><i></i></summary><div class="ans"><div><p><span lang="fr">Pour l'instant, Rain est disponible sur Windows 10 et 11 uniquement.</span><span lang="en">For now, Rain is available on Windows 10 and 11 only.</span></p></div></div></details>
-        <details><summary><span lang="fr">Comment se font les mises à jour ?</span><span lang="en">How do updates work?</span><i></i></summary><div class="ans"><div><p><span lang="fr">Rain vérifie les nouvelles versions au démarrage puis toutes les 4 heures, et les télécharge en arrière-plan. Une pastille « Mise à jour prête » apparaît : clique sur Redémarrer, ou laisse-la s'installer à la fermeture.</span><span lang="en">Rain checks for new versions at launch and every 4 hours, then downloads them in the background. An “Update ready” badge appears: click Restart, or let it install when you close the app.</span></p></div></div></details>
-        <details><summary><span lang="fr">Où sont mes playlists et réglages ?</span><span lang="en">Where are my playlists and settings?</span><i></i></summary><div class="ans"><div><p><span lang="fr">Dans <code>%APPDATA%\Rain</code>. Ils sont conservés même si tu désinstalles Rain.</span><span lang="en">In <code>%APPDATA%\Rain</code>. They're kept even if you uninstall Rain.</span></p></div></div></details>
-        <details><summary><span lang="fr">Comment désinstaller ?</span><span lang="en">How do I uninstall?</span><i></i></summary><div class="ans"><div><p><span lang="fr">Paramètres Windows → Applications → Rain → Désinstaller.</span><span lang="en">Windows Settings → Apps → Rain → Uninstall.</span></p></div></div></details>
+      <header class="head head-center" data-reveal>
+        <span class="tag">/install</span>
+        <h2>Installed in a few seconds</h2>
+        <p>One download. Rain keeps itself up to date after that.</p>
+      </header>
+      <ol class="steps" data-reveal>
+        <li>
+          <span class="mono step-n">01</span>
+          <h3>Download</h3>
+          <p>Get <span class="mono">RainSetup.exe</span> from the latest release on GitHub.</p>
+        </li>
+        <li>
+          <span class="mono step-n">02</span>
+          <h3>Install</h3>
+          <p>Open the file and click Install. No admin rights needed.</p>
+        </li>
+        <li>
+          <span class="mono step-n">03</span>
+          <h3>Listen</h3>
+          <p>Add your music folder, or search for an artist and press play.</p>
+        </li>
+      </ol>
+      <p class="smart" data-reveal><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19 6v5.5c0 4.2-3 7.7-7 9-4-1.3-7-4.8-7-9V6z"/><path d="M12 8.5v4M12 15.5h.01"/></svg><span>Windows SmartScreen showing up? Rain isn't code-signed yet. Click <b>More info</b>, then <b>Run anyway</b>.</span></p>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap faq-wrap">
+      <header class="head" data-reveal>
+        <span class="tag">/faq</span>
+        <h2>Common questions</h2>
+        <p>Something missing? Open an issue on <a href="https://github.com/neizsql/rain/issues" target="_blank" rel="noopener">GitHub</a>.</p>
+      </header>
+      <div class="faq" data-reveal>
+        <details>
+          <summary>Is Rain free?<i></i></summary>
+          <div class="ans"><p>Yes. No account, no ads and no subscription.</p></div>
+        </details>
+        <details>
+          <summary>Does it run on Mac or Linux?<i></i></summary>
+          <div class="ans"><p>Not for now. Rain runs on Windows 10 and 11.</p></div>
+        </details>
+        <details>
+          <summary>What quality do online tracks play at?<i></i></summary>
+          <div class="ans"><p>Opus at 160 kbps, or AAC at 128 kbps.</p></div>
+        </details>
+        <details>
+          <summary>How do updates work?<i></i></summary>
+          <div class="ans"><p>Rain looks for a new version at launch and every four hours, then downloads it in the background. When it's ready, an "Update ready" badge appears. Click Restart, or let it install the next time you close Rain.</p></div>
+        </details>
+        <details>
+          <summary>Where are my playlists and settings?<i></i></summary>
+          <div class="ans"><p>In <span class="mono">%APPDATA%\Rain</span>. They stay there even if you uninstall.</p></div>
+        </details>
+        <details>
+          <summary>How do I uninstall it?<i></i></summary>
+          <div class="ans"><p>Open Windows Settings, go to Apps, find Rain and click Uninstall.</p></div>
+        </details>
       </div>
     </div>
   </section>
 
   <section class="final">
-    <div class="wrap">
-      <div class="box rv">
-        <div>
-          <h2 class="wide"><span lang="fr">Mets la<br>musique.</span><span lang="en">Press<br>play.</span></h2>
-          <p><span lang="fr">Gratuit pour Windows 10 et 11.</span><span lang="en">Free for Windows 10 and 11.</span></p>
-          <div class="cta left"><a class="btn" href="https://github.com/neizsql/rain/releases/latest/download/RainSetup.exe"><svg><use href="#i-dl"/></svg><span lang="fr">Télécharger Rain</span><span lang="en">Download Rain</span><small class="size">.exe</small></a></div>
-        </div>
-        <canvas id="finalPix" aria-hidden="true"></canvas>
+    <div class="disc" aria-hidden="true"></div>
+    <div class="wrap" data-reveal>
+      <h2>Press play.</h2>
+      <p>Free for Windows 10 and 11. No account, no ads.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/neizsql/rain/releases/latest/download/RainSetup.exe"><svg><use href="#i-win"/></svg>Download for Windows</a>
       </div>
     </div>
   </section>
+
 </main>
 
-<footer>
+<footer class="foot">
   <div class="wrap">
-    <a class="logo" href="#top" style="font-size:16px"><svg width="22" height="22"><use href="#i-mark"/></svg>Rain</a>
-    <span>By <a href="https://github.com/neizsql" target="_blank" rel="noopener" style="color:var(--mute)">NeiZ</a>, Walt &amp; Interne · © 2026</span>
-    <div class="end">
-      <a href="https://github.com/neizsql/rain" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://github.com/neizsql/rain/releases" target="_blank" rel="noopener"><span lang="fr">Versions</span><span lang="en">Releases</span></a>
+    <div class="foot-card">
+      <div class="foot-top">
+        <div class="foot-brand">
+          <a class="brand" href="#top"><svg><use href="#mark"/></svg>Rain</a>
+          <p>A music player for Windows with word-synced lyrics and a fullscreen stage.</p>
+        </div>
+        <div class="foot-cols">
+          <div>
+            <h4>Product</h4>
+            <a href="#features">Features</a>
+            <a href="#tour">Tour</a>
+            <a href="#install">Install</a>
+            <a href="#faq">FAQ</a>
+          </div>
+          <div>
+            <h4>Project</h4>
+            <a href="https://github.com/neizsql/rain" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://github.com/neizsql/rain/releases" target="_blank" rel="noopener">Releases</a>
+            <a href="https://github.com/neizsql/rain/issues" target="_blank" rel="noopener">Report a bug</a>
+          </div>
+          <div>
+            <h4>Made by</h4>
+            <a href="https://github.com/neizsql" target="_blank" rel="noopener">NeiZ</a>
+            <span>Walt</span>
+            <span>Interne</span>
+          </div>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>&copy; 2026 Rain</span>
+        <a class="icon-link" href="https://github.com/neizsql/rain" target="_blank" rel="noopener" aria-label="Rain on GitHub"><svg><use href="#i-gh"/></svg></a>
+      </div>
     </div>
   </div>
 </footer>
 
-<script src="/assets/icons.js"></script>
-<script src="/assets/pixel.js"></script>
-<script src="/assets/demo.js" defer></script>
-<script src="/assets/site.js" defer></script>
+<script src="assets/js/main.js?v=3" defer></script>
 </body>
 </html>
