@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Politique de confidentialité · Rain</title>
+<meta name="description" content="Ce que Rain garde sur votre ordinateur, ce qu'il envoie à des services tiers, et ce que nous ne faisons pas.">
+<meta name="theme-color" content="#050a1a">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="canonical" href="https://tryrain.fun/confidentialite.html">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=4">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 128 128"><g fill="none" stroke="currentColor" stroke-width="19.3" stroke-linecap="round"><line x1="16.06" y1="60.99" x2="20.04" y2="43.13"/><line x1="36.03" y1="81.59" x2="46.91" y2="32.69"/><line x1="55.24" y1="107.32" x2="74.54" y2="20.64"/><line x1="83.32" y1="88.88" x2="92.10" y2="49.44"/><line x1="109.26" y1="80.82" x2="111.94" y2="68.82"/></g></symbol>
+  <symbol id="i-dl" viewBox="0 0 16 16"><path d="M8 2v8.5m0 0L4.5 7M8 10.5 11.5 7M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-back" viewBox="0 0 16 16"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="nav solid">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html" aria-label="Rain, retour à l'accueil"><svg><use href="#mark"/></svg>Rain</a>
+    <div class="nav-mid">
+      <a class="island island-link" href="index.html"><svg><use href="#i-back"/></svg>Retour au site</a>
+    </div>
+    <a class="island island-link nav-dl" href="https://github.com/neizsql/rain/releases/latest/download/RainSetup.exe"><svg><use href="#i-dl"/></svg>Télécharger</a>
+  </div>
+</header>
+
+<main class="legal">
+  <div class="wrap">
+    <nav class="island legal-tabs" aria-label="Documents"><a href="confidentialite.html" class="on" aria-current="page">Confidentialité</a><a href="conditions.html">Conditions</a></nav>
+    <span class="tag">/legal</span>
+    <h1>Politique de confidentialité</h1>
+    <p class="updated">Dernière mise à jour : 6 décembre 2026</p>
+
+    <div class="tldr">
+      <h2>En bref</h2>
+      <ul>
+        <li>Pas de compte, pas de publicité, pas de mesure d'audience, aucun outil de suivi.</li>
+        <li>Rain n'a pas de serveur : nous ne recevons aucune donnée vous concernant.</li>
+        <li>Vos données restent sur votre ordinateur.</li>
+        <li>Pour fonctionner, Rain contacte certains services tiers (YouTube, LRCLIB, GitHub, Discord…), qui voient votre adresse IP et ce qui leur est demandé. Le détail est en <a href="#tiers">section 3</a>.</li>
+        <li>Le code de Rain est open source : vous pouvez vérifier tout ce qui est écrit ici sur <a href="https://github.com/neizsql/rain" target="_blank" rel="noopener">github.com/neizsql/rain</a>.</li>
+      </ul>
+    </div>
+
+    <h2><span class="n">01</span>Qui est concerné</h2>
+    <p>Cette politique concerne l'application Rain et son site tryrain.fun, édités par neizsql et les contributeurs du projet (« nous »). Contact : <a href="#contact">section 8</a>.</p>
+
+    <h2 id="local"><span class="n">02</span>Ce que Rain garde sur votre ordinateur</h2>
+    <p>Rain enregistre ses données dans le dossier <span class="mono">%APPDATA%\Rain</span> de votre ordinateur :</p>
+    <ul>
+      <li>vos réglages : langue, pseudo choisi au premier lancement, thème, réglages du son et de Discord ;</li>
+      <li>votre bibliothèque : la liste de vos fichiers musicaux et de leurs informations (titre, artiste, album…) ;</li>
+      <li>vos playlists, vos coups de cœur et votre historique d'écoute ;</li>
+      <li>vos recommandations (« Tu pourrais aimer », Daily Mix), calculées sur votre ordinateur à partir de votre historique et de vos coups de cœur ;</li>
+      <li>les pochettes, les titres téléchargés pour l'écoute hors ligne, l'outil yt-dlp et un cache technique (adresses de lecture valables quelques heures).</li>
+    </ul>
+    <p>Ces données ne nous sont jamais envoyées. Votre pseudo ne sert qu'à vous saluer dans Rain.</p>
+    <p>Pour tout effacer : désinstallez Rain, puis supprimez le dossier <span class="mono">%APPDATA%\Rain</span> (et <span class="mono">%LOCALAPPDATA%\Rain</span> si vous avez utilisé la version portable). La désinstallation seule garde ces données, pour qu'une réinstallation retrouve votre musique et vos réglages.</p>
+
+    <h2 id="tiers"><span class="n">03</span>Ce que Rain envoie à des services tiers</h2>
+    <p>Rain n'envoie rien à ces services pour son propre compte : il ne les contacte que pour une fonction que vous utilisez. Chaque service reçoit votre adresse IP et des informations techniques de connexion, en plus de ce qui suit :</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Service</th><th>Quand</th><th>Ce qu'il reçoit</th></tr></thead>
+        <tbody>
+          <tr><td>YouTube / YouTube Music (Google)</td><td>Recherche, lecture, téléchargement, pages d'artistes, recommandations, paroles de secours, pochettes</td><td>Vos recherches, les titres lus ou téléchargés, des noms d'artistes et de titres pour les recommandations</td></tr>
+          <tr><td>LRCLIB (lrclib.net)</td><td>Affichage des paroles</td><td>Titre, artiste et durée du morceau</td></tr>
+          <tr><td>GitHub</td><td>Vérification des mises à jour (au lancement puis toutes les 4 heures), téléchargement des mises à jour et de yt-dlp</td><td>Rien de plus que la demande de téléchargement</td></tr>
+          <tr><td>Discord</td><td>Pendant la lecture, si la présence Discord est activée (elle l'est par défaut)</td><td>Titre, artiste, album, pochette et progression du morceau, y compris pour vos fichiers locaux, transmis à l'application Discord de votre PC et visibles par vos contacts selon vos réglages Discord. Rain demande aussi à discord.com la liste des images de Rain à afficher</td></tr>
+          <tr><td>Spotify, Apple Music, Deezer, SoundCloud, Bandcamp…</td><td>Seulement quand vous importez une playlist depuis un lien</td><td>Le lien de la playlist</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>La présence Discord se règle ou se désactive dans les réglages de Rain, y compris le partage des fichiers locaux.</p>
+    <p>Ces services traitent ces données selon leurs propres politiques de confidentialité. Nous n'avons accès à rien de ce qu'ils collectent.</p>
+
+    <h2><span class="n">04</span>Ce que nous ne faisons pas</h2>
+    <ul>
+      <li>Nous ne collectons, ne stockons et ne vendons aucune donnée personnelle.</li>
+      <li>Rain n'affiche aucune publicité.</li>
+      <li>Rain ne contient aucun outil de mesure d'audience, de suivi ou de rapport de plantage.</li>
+      <li>Rain ne demande aucun compte.</li>
+    </ul>
+
+    <h2><span class="n">05</span>Le site tryrain.fun</h2>
+    <ul>
+      <li>Le site n'utilise ni cookie, ni outil de mesure d'audience, ni traceur.</li>
+      <li>Pour afficher la dernière version, la page interroge GitHub, qui voit alors votre adresse IP.</li>
+      <li>Les téléchargements de Rain se font depuis GitHub.</li>
+      <li>Comme pour tout site, l'hébergeur peut conserver des journaux techniques (adresse IP, date, page demandée) pour assurer le fonctionnement et la sécurité du service.</li>
+    </ul>
+
+    <h2><span class="n">06</span>Vos droits</h2>
+    <p>Comme nous ne détenons aucune donnée vous concernant, il n'y a rien à vous communiquer, corriger ou supprimer de notre côté : vos données sont sur votre ordinateur, et vous pouvez les effacer à tout moment (<a href="#local">section 2</a>).</p>
+    <p>Pour les données reçues par un service tiers, adressez-vous à ce service. Pour toute question, contactez-nous (<a href="#contact">section 8</a>). Vous pouvez aussi saisir la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>).</p>
+
+    <h2><span class="n">07</span>Modifications</h2>
+    <p>Cette politique évoluera avec Rain. Si une nouvelle version change la façon dont vos données sont utilisées, cette page sera mise à jour avant sa sortie et le changement sera annoncé avec la mise à jour.</p>
+
+    <h2 id="contact"><span class="n">08</span>Contact</h2>
+    <p>Pour toute question ou demande, écrivez-nous sur le serveur Discord de Rain : <a href="https://discord.gg/2pcTG2bRc" target="_blank" rel="noopener">discord.gg/2pcTG2bRc</a>.</p>
+  </div>
+</main>
+
+<footer class="foot foot-legal">
+  <div class="wrap">
+    <div class="foot-card">
+      <div class="foot-bottom">
+        <span>&copy; 2026 Rain</span>
+        <nav aria-label="Documents légaux"><a href="confidentialite.html" aria-current="page">Confidentialité</a><a href="conditions.html">Conditions d'utilisation</a><a href="index.html">Accueil</a></nav>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
