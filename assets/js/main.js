@@ -283,9 +283,9 @@
     const tabs = $$('.tabs [role="tab"]'), imgs = $$('#p-tour img'), panel = $('#p-tour'), cap = $('#tourCap');
     if (!tabs.length) return;
     const CAPS = [
-      'Daily mixes, liked songs and recent plays, with a weekly recap in the greeting.',
-      'The line being sung stays sharp while the others fall back. Size and timing are adjustable.',
-      'Top songs, the latest release and how many of their tracks you already have.',
+      'Daily Mix covers drawn from your artists, liked songs and recent plays, with a weekly recap in the greeting.',
+      'Every word lights up as it is sung, next to the cover and the artist logo. Size and timing are adjustable.',
+      'The artist logo over a full-bleed photo, their top songs and latest release.',
       'Visualizer, frame rate, lyric size and depth, all in one panel.',
     ];
     function show(i) {
