@@ -106,7 +106,7 @@
     if (!j) return;
     const v = String(j.tag_name || '').replace(/^v/, '');
     if (v) { ver = 'v' + v; $('#ver').textContent = ver; window.dispatchEvent(new CustomEvent('rain:version', { detail: ver })); }
-    const a = (j.assets || []).find((x) => /RainSetup\.exe$/i.test(x.name));
+    const a = (j.assets || []).find((x) => /Rain-?Setup\.exe$/i.test(x.name));
     if (a) { const n = (a.size / 1048576).toFixed(0); $$('.size').forEach((e) => (e.innerHTML = `<span lang="fr">${n} Mo</span><span lang="en">${n} MB</span>`)); }
   }).catch(() => {});
 
