@@ -25,7 +25,7 @@
   document.addEventListener('visibilitychange', () => { if (!document.hidden) kick(); });
 
   /* latest version from GitHub */
-  fetch('https://api.github.com/repos/neizsql/rain/releases/latest')
+  fetch('https://api.github.com/repos/Rain-Music-App/rain/releases/latest')
     .then((r) => (r.ok ? r.json() : null))
     .then((j) => {
       const tag = j && (j.tag_name || j.name);

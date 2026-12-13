@@ -102,7 +102,7 @@
   if (window.RainPixel) window.RainPixel.mount($('#finalPix'), { playing: () => true, still: reduce });
 
   /* version et taille réelles depuis GitHub */
-  fetch('https://api.github.com/repos/neizsql/rain/releases/latest').then((r) => (r.ok ? r.json() : null)).then((j) => {
+  fetch('https://api.github.com/repos/Rain-Music-App/rain/releases/latest').then((r) => (r.ok ? r.json() : null)).then((j) => {
     if (!j) return;
     const v = String(j.tag_name || '').replace(/^v/, '');
     if (v) { ver = 'v' + v; $('#ver').textContent = ver; window.dispatchEvent(new CustomEvent('rain:version', { detail: ver })); }
