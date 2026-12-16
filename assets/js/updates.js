@@ -1,7 +1,6 @@
-// "Lately in Rain" is written from the notes of the GitHub releases.
-// Only top-level bullet points are read ("- Two themes, black and white."). A release without any keeps
-// the entries written in the page for that version (data-notes), so the list is never empty.
-const MOST_ENTRIES = 4, MOST_POINTS = 6;
+// "Lately in Rain" shows the versions published on github.com/Rain-Music-App/rain, and nothing else.
+// The text under a version is the bullet points of its release ("- Two new presets."). Without any, a link to the release.
+const MOST_VERSIONS = 4, MOST_POINTS = 6;
 
 export const newer = (a, b) => {
   const x = a.split('.').map(Number), y = b.split('.').map(Number);
@@ -32,9 +31,12 @@ function entry({ version, date, notes, url }) {
   when.append(`${day(date)} `, name);
   const add = (child) => { const point = document.createElement('li'); point.append(child); list.append(point); };
   notes.slice(0, MOST_POINTS).forEach(add);
-  if (notes.length > MOST_POINTS && url?.startsWith('https://github.com/')) {
-    const more = Object.assign(document.createElement('a'), { className: 'link', href: url, target: '_blank', rel: 'noopener', textContent: `${notes.length - MOST_POINTS} more on GitHub` });
-    add(more);
+  const rest = notes.length - MOST_POINTS;
+  if (!notes.length || rest > 0) {
+    add(Object.assign(document.createElement('a'), {
+      className: 'link', href: url, target: '_blank', rel: 'noopener',
+      textContent: notes.length ? `${rest} more on GitHub` : `Rain ${version} on GitHub`,
+    }));
   }
   item.append(when, list);
   return item;
@@ -42,15 +44,8 @@ function entry({ version, date, notes, url }) {
 
 export function updates(releases) {
   const list = document.getElementById('log');
-  const noted = releases.filter((release) => release.notes.length);
-  if (!noted.length) return;
-  const rows = [
-    ...noted.map((release) => ({ version: release.version, node: entry(release) })),
-    ...[...list.children].filter((item) => !noted.some((release) => release.version === item.dataset.notes)).map((item) => ({ version: item.dataset.notes, node: item })),
-  ].sort((a, b) => (newer(a.version, b.version) ? -1 : newer(b.version, a.version) ? 1 : 0)).slice(0, MOST_ENTRIES);
-
   const { bottom, height } = list.getBoundingClientRect();
-  list.replaceChildren(...rows.map((row) => row.node));
+  list.replaceChildren(...releases.slice(0, MOST_VERSIONS).map(entry));
   // Safari doesn't hold the page still when something above it changes height
   if (bottom < 0 && !CSS.supports('overflow-anchor', 'auto')) scrollBy({ top: list.getBoundingClientRect().height - height, behavior: 'instant' });
 }

@@ -1,8 +1,7 @@
 // Version, size, date and the list of updates come from the GitHub releases. If GitHub doesn't answer, the page keeps what is written in it.
-import { day, newer, points, updates } from './updates.js?v=21';
+import { day, newer, points, updates } from './updates.js?v=22';
 
 const RELEASES = 'https://api.github.com/repos/Rain-Music-App/rain/releases?per_page=10';
-const SCREENS = '1.0.2'; // the version the captures were taken in
 const write = (selector, text) => document.querySelectorAll(selector).forEach((node) => { node.textContent = text; });
 
 async function load() {
@@ -14,7 +13,7 @@ async function load() {
       version: /(\d+\.\d+(?:\.\d+)?)/.exec(`${release.tag_name} ${release.name}`)?.[1],
       date: new Date(release.published_at),
       notes: points(release.body),
-      url: release.html_url,
+      url: `https://github.com/Rain-Music-App/rain/releases/tag/${encodeURIComponent(release.tag_name)}`,
       size: release.assets?.find((asset) => asset.name === 'Rain-Setup.exe')?.size,
     }))
     .filter((release) => release.version && release.size)
@@ -24,7 +23,7 @@ async function load() {
   write('[data-version]', `Version ${latest.version}`);
   write('[data-size]', `${Math.round(latest.size / 1e6)} MB`);
   write('[data-date]', day(latest.date, true));
-  if (!newer(SCREENS, latest.version)) write('#logNote', `Rain ${latest.version} is the current version. If Rain is already installed, it updates by itself.`);
+  write('#logNote', `Rain ${latest.version} is the current version. If Rain is already installed, it updates by itself.`);
   updates(releases);
 }
 
