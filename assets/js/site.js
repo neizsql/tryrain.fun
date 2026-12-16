@@ -18,6 +18,15 @@ function show(n) {
 }
 tabs.forEach((b, i) => b.addEventListener('click', () => { auto = false; show(i); })); // un clic arrête le défilement
 
+// ---------- les lignes du bas apparaissent quand on y arrive ----------
+const below = calm ? [] : $$('.more dl > div, .get > div:first-child, .get .btn, footer').filter((el) => el.getBoundingClientRect().top > innerHeight);
+const watch = new IntersectionObserver((list) => {
+  list.filter((e) => e.isIntersecting || e.boundingClientRect.top < 0).forEach((e, i) => {
+    watch.unobserve(e.target); e.target.style.setProperty('--d', `${i * 0.07}s`); e.target.classList.replace('wait', 'rise');
+  });
+}, { rootMargin: '0px 0px -6% 0px' });
+below.forEach((el) => { el.classList.add('wait'); watch.observe(el); });
+
 // ---------- la pluie ----------
 const TAN = 0.224; // la pente des barres du logo
 const rain = $('#rain'), c = rain.getContext('2d');
