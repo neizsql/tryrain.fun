@@ -1,102 +1,274 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-rec="woody">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rain, a music player for Windows</title>
-<meta name="description" content="Rain is a free music player for Windows 10 and 11, with lyrics word by word and a ten band equalizer. No account, no ads.">
-<meta name="theme-color" content="#0b1550">
+<title>Rain, a free music player for Windows</title>
+<meta name="description" content="Rain is a free music player for Windows 10 and 11. Your own files or any artist you search for, lyrics that follow the voice, a ten-band equalizer. No account.">
+<meta name="theme-color" content="#cdcfd0">
 <link rel="canonical" href="https://tryrain.fun/">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png?v=6">
 <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=6">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Rain on your Windows.">
-<meta property="og:description" content="A free music player for Windows 10 and 11. No account, no ads.">
-<meta property="og:image" content="https://tryrain.fun/assets/img/og.png?v=14">
+<meta property="og:site_name" content="Rain">
+<meta property="og:title" content="Rain, a free music player for Windows">
+<meta property="og:description" content="A music player the color of your music. Free, no account.">
+<meta property="og:image" content="https://tryrain.fun/assets/img/og.jpg?v=20">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:url" content="https://tryrain.fun/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=15">
+<link rel="stylesheet" href="assets/css/rain.css?v=20">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="assets/js/main.js?v=20"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Rain","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","url":"https://tryrain.fun/","downloadUrl":"https://github.com/Rain-Music-App/rain/releases/latest/download/Rain-Setup.exe","image":"https://tryrain.fun/assets/img/og.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
+</script>
 </head>
 <body>
 
-<svg class="defs" aria-hidden="true">
-  <symbol id="mark" viewBox="5.2 6 21.6 20"><path fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" d="M8.16 12.3 7.44 15.5M12.86 10.5 10.94 19.1M17.7 8.4 14.3 23.6M20.78 13.4 19.22 20.4M24.25 16.8 23.75 19"/></symbol>
-  <symbol id="i-win" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5.1 10.4 4v7.4H3zM11.6 3.9 21 2.5v8.9h-9.4zM3 12.6h7.4V20L3 18.9zM11.6 12.6H21v8.9l-9.4-1.4z"/></symbol>
-  <symbol id="i-gh" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 128 128"><g fill="none" stroke="currentColor" stroke-width="19.3" stroke-linecap="round"><path d="M16.06 60.99 20.04 43.13M36.03 81.59 46.91 32.69M55.24 107.32 74.54 20.64M83.32 88.88 92.1 49.44M109.26 80.82 111.94 68.82"/></g></symbol>
+  <symbol id="i-dl" viewBox="0 0 16 16"><path d="M8 2v8.5m0 0L4.5 7M8 10.5 11.5 7M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-out" viewBox="0 0 16 16"><path d="M5 3h8v8M13 3 3.5 12.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-discord" viewBox="0 0 24 24"><path fill="currentColor" d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.87-.61 1.25a18.3 18.3 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.7 19.7 0 0 0-4.89 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .09-.03c.46-.63.87-1.3 1.22-1.99a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.89.08.08 0 0 1-.01-.13l.37-.29a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08.01l.37.29a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.89a.08.08 0 0 0-.04.11c.36.7.77 1.36 1.22 1.99a.08.08 0 0 0 .09.03 19.8 19.8 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.09-2.15-2.42s.95-2.42 2.15-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.95 2.42-2.16 2.42z"/></symbol>
 </svg>
 
-<canvas id="rain" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="top wrap">
-  <a class="lockup" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg>Rain</a>
-  <nav aria-label="Links">
-    <a href="https://discord.gg/tryrain">Discord</a>
-    <a href="https://github.com/Rain-Music-App/rain">GitHub</a>
-    <a href="#download">Download</a>
+<header class="bar" id="bar">
+  <a class="brand" href="#top" aria-label="Rain, back to top"><svg aria-hidden="true"><use href="#mark"/></svg><span>Rain</span></a>
+  <nav class="bar-nav" aria-label="Main">
+    <a href="#features">Features</a>
+    <a href="#about">About</a>
+    <a href="#updates">Updates</a>
+    <a href="https://discord.gg/tryrain" target="_blank" rel="noopener">Discord</a>
   </nav>
+  <a class="btn btn-s" href="https://github.com/Rain-Music-App/rain/releases/latest/download/Rain-Setup.exe" data-download aria-label="Download Rain for Windows"><span><svg aria-hidden="true"><use href="#i-dl"/></svg>Download</span></a>
+  <button class="menu-open" type="button" id="menuOpen" aria-haspopup="dialog" aria-controls="menu">Menu</button>
 </header>
 
-<main>
+<dialog class="menu" id="menu" aria-label="Menu">
+  <div class="menu-top">
+    <span class="brand"><svg aria-hidden="true"><use href="#mark"/></svg><span>Rain</span></span>
+    <button class="menu-open" type="button" id="menuClose">Close</button>
+  </div>
+  <nav aria-label="Menu">
+    <a href="#features">Features</a>
+    <a href="#about">About</a>
+    <a href="#updates">Updates</a>
+    <a href="#download">Download</a>
+  </nav>
+  <div class="menu-foot">
+    <a class="btn btn-w" href="https://discord.gg/tryrain" target="_blank" rel="noopener"><span><svg aria-hidden="true"><use href="#i-discord"/></svg>Join our Discord</span></a>
+    <a class="link" href="https://github.com/Rain-Music-App/rain" target="_blank" rel="noopener">Rain on GitHub</a>
+  </div>
+</dialog>
 
-<section class="hero row wrap">
-  <div>
-    <h1>Rain on <br class="cut">your Windows.</h1>
-    <p>A free music player for Windows 10 and 11. Lyrics word by word, a ten band equalizer, no account and no ads.</p>
-  </div>
-  <div class="actions">
-    <a class="btn solid" href="https://github.com/Rain-Music-App/rain/releases/latest/download/Rain-Setup.exe"><svg aria-hidden="true"><use href="#i-win"/></svg><span>Download<span class="wide"> for Windows</span></span></a>
-    <a class="btn" href="https://github.com/Rain-Music-App/rain"><svg aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a>
-  </div>
-</section>
+<main id="main">
 
-<section class="player wrap" aria-label="The player">
-  <div class="screens">
-    <img class="on" src="assets/img/home.webp" width="1919" height="1017" alt="Rain's home page: five playlist posters (Liked songs, Pop, Alternative, Rock, K-pop) and a row of artist essentials">
-    <img src="assets/img/album.webp" width="1919" height="1017" decoding="async" alt="The album Rebel by EsDeeKid, with the track 4 Raws playing">
-    <img src="assets/img/artist.webp" width="1919" height="1017" decoding="async" alt="The artist page of EsDeeKid: a full width photo, the latest release and the top songs">
-    <img src="assets/img/stage.webp" width="1919" height="1017" decoding="async" alt="The full screen view: the cover and the controls on the left, the lyrics on the right">
-  </div>
-  <div class="tabs" id="tabs">
-    <button type="button" aria-pressed="true"><b>Home</b><span>Your liked songs, then mixes made from the artists you play.</span></button>
-    <button type="button" aria-pressed="false"><b>Album</b><span>The track list. Five small bars follow the song playing.</span></button>
-    <button type="button" aria-pressed="false"><b>Artist</b><span>The photo, the latest release and the top songs.</span></button>
-    <button type="button" aria-pressed="false"><b>Full screen</b><span>Cover and controls on the left, lyrics on the right.</span></button>
-  </div>
-</section>
+  <!-- The window stands behind a concrete ledge. Scrolling lifts it out. Pure CSS: the ledge is sticky. -->
+  <section class="hero wall" id="top" data-tone="light">
+    <div class="hero-win">
+      <picture>
+        <source media="(max-width: 720px)" srcset="assets/shots/home-phone-560.webp 560w, assets/shots/home-phone-840.webp 840w, assets/shots/home-phone-1120.webp 1120w" sizes="calc(100vw - 32px)" width="1120" height="1400">
+        <img src="assets/shots/home-1440.webp" srcset="assets/shots/home-960.webp 960w, assets/shots/home-1440.webp 1440w, assets/shots/home-2160.webp 2160w, assets/shots/home-2880.webp 2880w" sizes="(min-width: 1660px) 1600px, 96vw" width="2880" height="1800" alt="Rain’s home screen: a row of mixes made for you, each in its own color, above a row of artist essentials" fetchpriority="high">
+      </picture>
+    </div>
+    <div class="ledge wall">
+      <h1><span>A music player</span> <span>the color of your music.</span></h1>
+      <div class="hero-side">
+        <p>Rain plays your own files and any artist you search for, shows the words as they’re sung and lets you shape the sound. For Windows, free, without an account.</p>
+        <div class="acts">
+          <a class="btn" href="https://github.com/Rain-Music-App/rain/releases/latest/download/Rain-Setup.exe" data-download><span><svg aria-hidden="true"><use href="#i-dl"/></svg>Download for Windows</span></a>
+          <a class="btn btn-o" href="https://discord.gg/tryrain" target="_blank" rel="noopener"><span><svg aria-hidden="true"><use href="#i-discord"/></svg>Join our Discord</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<section class="more wrap" aria-label="In the app">
-  <dl>
-    <div><dt>Lyrics</dt><dd>Synced word by word. If they run early or late, shift them.</dd></div>
-    <div><dt>Equalizer</dt><dd>Ten bands, twelve presets, and an automatic mode that picks a curve for each track.</dd></div>
-    <div><dt>Import</dt><dd>Paste the link of a public playlist from Spotify, Apple Music, Deezer, YouTube or SoundCloud.</dd></div>
-    <div><dt>Your files</dt><dd>MP3, FLAC, ALAC, AAC, OGG, Opus, WAV and AIFF.</dd></div>
-    <div><dt>Mini player</dt><dd>A small bar that stays above your other windows.</dd></div>
-    <div><dt>Discord</dt><dd>Your friends see the song and its cover. You can turn it off.</dd></div>
-  </dl>
-</section>
+  <!-- Same song, three records. Real recordings of the app. The record picked here colors the rest of the page. -->
+  <section class="records wall night" id="stage" data-tone="dark">
+    <span class="at" id="lyrics"></span><span class="at" id="tour"></span>
+    <div class="glow" aria-hidden="true"><i data-for="woody"></i><i data-for="animals"></i><i data-for="pink"></i></div>
+    <header class="head">
+      <h2>Full screen takes its colors from the cover.</h2>
+      <p>One old folk song, <cite>House of the Rising Sun</cite>, on three different records. Pick a cover and the whole room follows. The words fill in as they’re sung.</p>
+    </header>
+    <div class="rec-grid">
+      <div class="sleeves" id="sleeves" role="group" aria-label="Choose a record">
+        <button type="button" data-rec="woody" aria-pressed="true"><img src="assets/shots/cover-woody-320.webp" width="320" height="320" alt="" loading="lazy" decoding="async"><span><b>Woody Guthrie</b>Hard Travelin’ With</span></button>
+        <button type="button" data-rec="animals" aria-pressed="false"><img src="assets/shots/cover-animals-320.webp" width="320" height="320" alt="" loading="lazy" decoding="async"><span><b>The Animals</b>The Complete Animals</span></button>
+        <button type="button" data-rec="pink" aria-pressed="false"><img src="assets/shots/cover-pink-320.webp" width="320" height="320" alt="" loading="lazy" decoding="async"><span><b>Frijid Pink</b>Flower Power</span></button>
+      </div>
+      <div class="screen" id="screen">
+        <div class="take on" data-rec="woody">
+          <img src="assets/shots/woody-1440.webp" srcset="assets/shots/woody-960.webp 960w, assets/shots/woody-1440.webp 1440w, assets/shots/woody-2160.webp 2160w" sizes="(max-width: 720px) 180vw, 86vw" width="2160" height="1350" loading="lazy" decoding="async" alt="Rain in full screen playing Woody Guthrie: the cover on the left, the lyrics on the right, and a background of teal and ochre taken from the sleeve">
+          <video data-src="assets/video/woody.mp4" width="1440" height="900" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        </div>
+        <div class="take" data-rec="animals">
+          <img src="assets/shots/animals-1440.webp" srcset="assets/shots/animals-960.webp 960w, assets/shots/animals-1440.webp 1440w, assets/shots/animals-2160.webp 2160w" sizes="(max-width: 720px) 180vw, 86vw" width="2160" height="1350" loading="lazy" decoding="async" alt="Rain in full screen playing The Animals: the same layout in the sepia browns of the photograph on the cover">
+          <video data-src="assets/video/animals.mp4" width="1440" height="900" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        </div>
+        <div class="take" data-rec="pink">
+          <img src="assets/shots/pink-1440.webp" srcset="assets/shots/pink-960.webp 960w, assets/shots/pink-1440.webp 1440w, assets/shots/pink-2160.webp 2160w" sizes="(max-width: 720px) 180vw, 86vw" width="2160" height="1350" loading="lazy" decoding="async" alt="Rain in full screen playing Frijid Pink: the same layout in the reds, golds and greens of the cover">
+          <video data-src="assets/video/pink.mp4" width="1440" height="900" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        </div>
+      </div>
+      <p class="rec-note"><span>Filmed in Rain, without the sound.</span><button class="link" type="button" id="still" aria-pressed="false" hidden>Pause</button></p>
+    </div>
+  </section>
 
-<section class="get row wrap" id="download">
-  <div>
-    <h2>Download Rain</h2>
-    <p>Version <span data-ver>1.0.1</span>, <span data-size>100 MB</span>, for Windows 10 and 11.</p>
-    <p class="fine">Rain isn't code-signed yet, so Windows may ask before opening it. Click More info, then Run anyway.</p>
-  </div>
-  <div class="actions">
-    <a class="btn solid" href="https://github.com/Rain-Music-App/rain/releases/latest/download/Rain-Setup.exe"><svg aria-hidden="true"><use href="#i-win"/></svg><span>Download<span class="wide"> for Windows</span></span></a>
-    <a class="btn" href="https://github.com/Rain-Music-App/rain"><svg aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a>
-  </div>
-</section>
+  <section class="find" id="find" data-tone="light">
+    <span class="at" id="inside"></span>
+    <div class="find-text">
+      <h2>Any artist, or your own files.</h2>
+      <p>Type a name and songs, artists and albums come up together. Every artist gets a page: the photo edge to edge, the top songs, the latest release.</p>
+      <p>Music already on your PC? Point Rain at the folder. It reads the covers and tags by itself.</p>
+    </div>
+    <picture class="find-artist">
+      <source media="(max-width: 720px)" srcset="assets/shots/artist-phone-640.webp 640w, assets/shots/artist-phone-960.webp 960w" sizes="100vw" width="1640" height="1640">
+      <img src="assets/shots/artist-1440.webp" srcset="assets/shots/artist-960.webp 960w, assets/shots/artist-1440.webp 1440w, assets/shots/artist-2160.webp 2160w" sizes="72vw" width="2730" height="1638" loading="lazy" decoding="async" alt="The Animals’ page in Rain: a full-width photo of the band, their name across it, then the latest release and top songs">
+    </picture>
+    <picture class="find-search">
+      <source media="(max-width: 720px)" srcset="assets/shots/search-phone-960.webp" width="960" height="912">
+      <img src="assets/shots/search-900.webp" srcset="assets/shots/search-900.webp 900w, assets/shots/search-1800.webp 1800w" sizes="52vw" width="1800" height="912" loading="lazy" decoding="async" alt="A search for The Animals House of the Rising Sun, with eight recordings listed under Top results">
+    </picture>
+    <div class="find-more">
+      <h3>Bring your playlists.</h3>
+      <p>Paste a public link from Apple Music, Spotify, YouTube, Deezer or SoundCloud. Rain rebuilds the playlist in your library, to stream or to keep offline.</p>
+      <p class="fine">Online search and playback rely on third-party services such as YouTube Music. Rain hosts no music.</p>
+    </div>
+  </section>
 
+  <!-- The panel is a capture of the real equalizer in each of its presets. The curve uses the same ten values. -->
+  <section class="sound" id="sound" data-tone="dark">
+    <div class="plot" id="plot" aria-hidden="true">
+      <ol class="plot-db" id="plotDb"><li style="left:5%;top:21%">+4</li><li style="left:15%;top:26.25%">+3</li><li style="left:25%;top:34.125%">+1.5</li><li style="left:35%;top:42%">0</li><li style="left:45%;top:47.25%">−1</li><li style="left:55%;top:44.625%">−0.5</li><li style="left:65%;top:34.125%">+1.5</li><li style="left:75%;top:26.25%">+3</li><li style="left:85%;top:23.625%">+3.5</li><li style="left:95%;top:21%">+4</li></ol>
+      <svg viewBox="0 0 1000 400" preserveAspectRatio="none"><g id="plotBands"><path d="M50 0V400"/><path d="M150 0V400"/><path d="M250 0V400"/><path d="M350 0V400"/><path d="M450 0V400"/><path d="M550 0V400"/><path d="M650 0V400"/><path d="M750 0V400"/><path d="M850 0V400"/><path d="M950 0V400"/></g><path id="plotFill" d="M-60,84C-5,84 -5,84 50,84C100,84 100,105 150,105C200,105 200,136.5 250,136.5C300,136.5 300,168 350,168C400,168 400,189 450,189C500,189 500,178.5 550,178.5C600,178.5 600,136.5 650,136.5C700,136.5 700,105 750,105C800,105 800,94.5 850,94.5C900,94.5 900,84 950,84C1005,84 1005,84 1060,84V400H-60Z"/><path id="plotLine" d="M-60,84C-5,84 -5,84 50,84C100,84 100,105 150,105C200,105 200,136.5 250,136.5C300,136.5 300,168 350,168C400,168 400,189 450,189C500,189 500,178.5 550,178.5C600,178.5 600,136.5 650,136.5C700,136.5 700,105 750,105C800,105 800,94.5 850,94.5C900,94.5 900,84 950,84C1005,84 1005,84 1060,84"/></svg>
+      <ol class="plot-hz"><li style="left:5%">32</li><li style="left:15%">64</li><li style="left:25%">125</li><li style="left:35%">250</li><li style="left:45%">500</li><li style="left:55%">1k</li><li style="left:65%">2k</li><li style="left:75%">4k</li><li style="left:85%">8k</li><li style="left:95%">16k</li></ol>
+    </div>
+    <div class="sound-text">
+      <h2>Ten bands, thirteen presets.</h2>
+      <p>Press one in the panel: the curve shows what it does to the sound. In the app you can also drag the bands, save your own, or leave it to Auto EQ, which picks a curve from the style of each track.</p>
+    </div>
+    <div class="eq" id="eq">
+      <img id="eqImg" src="assets/shots/eq-rock-456.webp" srcset="assets/shots/eq-rock-456.webp 456w, assets/shots/eq-rock-912.webp 912w" sizes="(max-width: 720px) 88vw, 380px" width="912" height="1446" loading="lazy" decoding="async" alt="Rain’s equalizer panel, on the Rock preset">
+      <div id="eqKeys"></div>
+    </div>
+  </section>
+
+  <section class="themes" id="themes" data-tone="dark full">
+    <div class="side side-b" id="sideB">
+      <div class="themes-text"><h2>Black or white.</h2><p>Two themes. Or put your own picture behind everything, as blurred and as dark as you like.</p></div>
+      <img src="assets/shots/album-black-1440.webp" srcset="assets/shots/album-black-960.webp 960w, assets/shots/album-black-1440.webp 1440w, assets/shots/album-black-2160.webp 2160w" sizes="(max-width: 720px) 200vw, 80vw" width="2160" height="1350" loading="lazy" decoding="async" alt="An album page in the black theme: The Complete Animals, with its cover and track list">
+    </div>
+    <div class="side side-w" id="sideW">
+      <div class="themes-text" aria-hidden="true"><p class="as-h2">Black or white.</p><p>Two themes. Or put your own picture behind everything, as blurred and as dark as you like.</p></div>
+      <img src="assets/shots/album-white-1440.webp" srcset="assets/shots/album-white-960.webp 960w, assets/shots/album-white-1440.webp 1440w, assets/shots/album-white-2160.webp 2160w" sizes="(max-width: 720px) 200vw, 80vw" width="2160" height="1350" loading="lazy" decoding="async" alt="The same album page in the white theme">
+    </div>
+    <div class="split" id="split"><input type="range" id="splitRange" min="0" max="100" value="50" aria-label="Move the line between the black and the white theme"><i aria-hidden="true"><b></b></i></div>
+  </section>
+
+  <section class="mini wall" id="mini" data-tone="light">
+    <div class="mini-text">
+      <h2>The mini player, at its real size.</h2>
+      <p>It stays on top of your other windows, with the line being sung under the title. Rain can open it by itself when you minimize the main window.</p>
+    </div>
+    <img class="mini-shot" src="assets/shots/mini-760.webp" srcset="assets/shots/mini-760.webp 2x, assets/shots/mini-1140.webp 3x" width="380" height="104" loading="lazy" decoding="async" alt="The mini player: a small bar with the cover, the title, the controls and the current line of the lyrics">
+  </section>
+
+  <section class="spec" id="features" data-tone="light">
+    <span class="at" id="notes"></span><span class="at" id="details"></span>
+    <h2>What’s in Rain</h2>
+    <dl>
+      <div><dt>Your files</dt><dd>MP3, FLAC, ALAC, AAC, OGG, Opus, WAV and AIFF. Lossless and Hi-Res files are marked as such while they play.</dd></div>
+      <div><dt>Streaming</dt><dd>Opus at 160 kb/s, AAC at 128 kb/s, or a lighter setting when data is tight.</dd></div>
+      <div><dt>Lyrics</dt><dd>Word by word when the timing exists, line by line when it doesn’t. If they drift, nudge them earlier or later, or switch source.</dd></div>
+      <div><dt>Sound</dt><dd>Ten-band equalizer from 32 Hz to 16 kHz, Auto EQ, crossfade from 1 to 12 seconds, volume leveling, stereo width, a limiter, and your choice of audio output.</dd></div>
+      <div><dt>Discovery</dt><dd>Mixes made from what you play, the Top 100 by country, essentials for each artist, and categories to wander through.</dd></div>
+      <div><dt>Windows</dt><dd>Playback buttons in the taskbar, launch at startup, and Fluid mode: Windows 11’s own transparency behind the app.</dd></div>
+      <div><dt>Discord</dt><dd>Shows your friends the track, the cover and how far in you are. One switch turns it off.</dd></div>
+      <div><dt>Languages</dt><dd>English, <span lang="fr">français</span>, <span lang="ru">русский</span>.</dd></div>
+      <div><dt>Keyboard</dt><dd class="keys"><span><kbd>Space</kbd> play or pause</span><span><kbd>Ctrl</kbd><kbd>K</kbd> search</span><span><kbd>F</kbd> full screen</span><span><kbd>L</kbd> lyrics</span><span><kbd>Q</kbd> queue</span><span><kbd>S</kbd> shuffle</span></dd></div>
+      <div><dt>Backup</dt><dd>Library, playlists, favorites, history and settings in a single file. Keep it, or restore it on another PC.</dd></div>
+    </dl>
+  </section>
+
+  <section class="about wall night" id="about" data-tone="dark">
+    <span class="at" id="privacy"></span>
+    <h2>Made in France, by three people.</h2>
+    <div class="about-text">
+      <p class="lead">Rain is an independent project by Walt, Interne and Semko. The window stays neutral and quiet. The music is what you should notice.</p>
+      <div>
+        <p>There is no account to create and nothing to subscribe to. Your library, your playlists and your settings live in a folder on your own PC, because we don’t run a server to put them on.</p>
+        <p>The rest is up to you. Discord, launch at startup, animations, transparency: each one has its switch, and every one of them can stay off.</p>
+        <p><a class="link" href="confidentialite.html" hreflang="fr">Read the privacy policy <small>(in French)</small></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="club" id="community" data-tone="rec">
+    <figure>
+      <img src="assets/shots/discord-660.webp" srcset="assets/shots/discord-660.webp 660w, assets/shots/discord-1320.webp 1320w" sizes="(max-width: 720px) 92vw, 600px" width="1320" height="726" loading="lazy" decoding="async" alt="The card Rain shows on a Discord profile: Listening to Rain, the track, the album, the cover and the time">
+      <figcaption>What your friends see on your profile.</figcaption>
+    </figure>
+    <div class="club-text">
+      <h2>We’re on Discord.</h2>
+      <p>News of the next versions, help when something breaks, bug reports, and the features you’re missing. Come and say it.</p>
+      <a class="btn" href="https://discord.gg/tryrain" target="_blank" rel="noopener"><span><svg aria-hidden="true"><use href="#i-discord"/></svg>Join our Discord</span></a>
+    </div>
+  </section>
+
+  <section class="log" id="updates" data-tone="light">
+    <span class="at" id="changelog"></span>
+    <header>
+      <h2>Lately in Rain</h2>
+      <p id="logNote">Rain 1.0.1 is the version you can download today. Changes made after 13 December, and the screens on this page, come from 1.0.2, the next one.</p>
+      <p><a class="link" href="https://github.com/Rain-Music-App/rain/releases" target="_blank" rel="noopener">All versions on GitHub <svg aria-hidden="true"><use href="#i-out"/></svg></a></p>
+    </header>
+    <ol>
+      <li><time datetime="2026-12-16">16 December</time>
+        <ul><li>In lists, five bars mark the playing track and move with the music.</li><li>Explore opens on two posters: one from your taste, one from what your artists’ fans play.</li><li>Rain’s symbols on Discord are white, with no background.</li></ul></li>
+      <li><time datetime="2026-12-15">15 December</time>
+        <ul><li>Two themes, black and white.</li><li>Lyrics glide from one line to the next in a single movement.</li><li>A new welcome screen, with a first playlist to import.</li><li>The Rain icon is back in the taskbar, and it stays there.</li></ul></li>
+      <li><time datetime="2026-12-13">13 December</time>
+        <ul><li>Artist logos, found and checked by Rain, in place of their names.</li><li>Fluid mode, with the transparency of Windows 11.</li><li>Back up and restore everything in a single file.</li><li>Rain can start with Windows, minimized.</li></ul></li>
+    </ol>
+  </section>
+
+  <section class="get wall" id="download" data-tone="light">
+    <span class="at" id="install"></span><span class="at" id="faq"></span>
+    <h2>Get Rain</h2>
+    <a class="slab-btn" href="https://github.com/Rain-Music-App/rain/releases/latest/download/Rain-Setup.exe" data-download>
+      <span class="slab-in"><svg aria-hidden="true"><use href="#i-dl"/></svg><b>Download for Windows</b><small><span data-version>Version 1.0.1</span><span data-size>105 MB</span><span data-date>13 December 2026</span></small></span>
+    </a>
+    <p class="got" id="got" role="status"></p>
+    <div class="phone-only" id="phoneNote">
+      <p>Rain runs on Windows. Send yourself the link and open it on your PC.</p>
+      <button class="btn btn-o" type="button" id="share"><span><svg aria-hidden="true"><use href="#i-out"/></svg><em>Send the link</em></span></button>
+    </div>
+    <div class="get-notes">
+      <div><h3>What you need</h3><p>Windows 10 or 11, 64-bit. No administrator rights.</p></div>
+      <div><h3>If Windows hesitates</h3><p>Rain isn’t signed yet, so SmartScreen may show a warning. Choose <b>More info</b>, then <b>Run anyway</b>.</p></div>
+      <div><h3>Updating</h3><p>Rain looks for new versions by itself. Your library, playlists and settings are kept, even if you uninstall.</p></div>
+      <div><h3>Stuck?</h3><p>Ask on <a class="link" href="https://discord.gg/tryrain" target="_blank" rel="noopener">Discord</a>, or open an <a class="link" href="https://github.com/Rain-Music-App/rain/issues" target="_blank" rel="noopener">issue on GitHub</a>.</p></div>
+    </div>
+  </section>
 </main>
 
-<footer class="wrap">
-  <p>Made by <a href="https://github.com/neizsql">NeiZ</a>, Walt and Interne.</p>
-  <nav aria-label="More"><a href="https://github.com/Rain-Music-App/rain/releases">All versions</a><a href="https://github.com/Rain-Music-App/rain/issues">Report a problem</a><a href="confidentialite.html" hreflang="fr">Privacy</a><a href="conditions.html" hreflang="fr">Terms</a></nav>
+<footer class="foot" data-tone="dark">
+  <a class="brand" href="#top" aria-label="Rain, back to top"><svg aria-hidden="true"><use href="#mark"/></svg><span>Rain</span></a>
+  <nav aria-label="Footer">
+    <a href="#features">Features</a><a href="#about">About</a><a href="#updates">Updates</a><a href="#download">Download</a>
+    <a href="https://discord.gg/tryrain" target="_blank" rel="noopener">Discord</a><a href="https://github.com/Rain-Music-App/rain" target="_blank" rel="noopener">GitHub</a>
+    <a href="confidentialite.html" hreflang="fr">Privacy</a><a href="conditions.html" hreflang="fr">Terms</a>
+  </nav>
+  <p>© 2026 Rain. The covers and photos in the captures belong to their owners. Rain isn’t affiliated with Discord, YouTube, Spotify, Apple, Deezer or SoundCloud.</p>
 </footer>
 
-<script src="assets/js/site.js?v=15" defer></script>
 </body>
 </html>
