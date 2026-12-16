@@ -1,29 +1,39 @@
-// Version, size and date come from the latest GitHub release. If GitHub doesn't answer, the page keeps what is written in it.
-const LATEST = 'https://api.github.com/repos/Rain-Music-App/rain/releases/latest';
+// Version, size, date and the list of updates come from the GitHub releases. If GitHub doesn't answer, the page keeps what is written in it.
+import { day, newer, points, updates } from './updates.js?v=21';
+
+const RELEASES = 'https://api.github.com/repos/Rain-Music-App/rain/releases?per_page=10';
 const SCREENS = '1.0.2'; // the version the captures were taken in
-const newer = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; };
 const write = (selector, text) => document.querySelectorAll(selector).forEach((node) => { node.textContent = text; });
 
+async function load() {
+  const answer = await fetch(RELEASES, { headers: { accept: 'application/vnd.github+json' } });
+  if (!answer.ok) return;
+  const releases = (await answer.json())
+    .filter((release) => !release.draft && !release.prerelease)
+    .map((release) => ({
+      version: /(\d+\.\d+(?:\.\d+)?)/.exec(`${release.tag_name} ${release.name}`)?.[1],
+      date: new Date(release.published_at),
+      notes: points(release.body),
+      url: release.html_url,
+      size: release.assets?.find((asset) => asset.name === 'Rain-Setup.exe')?.size,
+    }))
+    .filter((release) => release.version && release.size)
+    .sort((a, b) => (newer(a.version, b.version) ? -1 : 1));
+  const [latest] = releases;
+  if (!latest) return;
+  write('[data-version]', `Version ${latest.version}`);
+  write('[data-size]', `${Math.round(latest.size / 1e6)} MB`);
+  write('[data-date]', day(latest.date, true));
+  if (!newer(SCREENS, latest.version)) write('#logNote', `Rain ${latest.version} is the current version. If Rain is already installed, it updates by itself.`);
+  updates(releases);
+}
+
 export function release() {
-  const load = async () => {
-    const answer = await fetch(LATEST, { headers: { accept: 'application/vnd.github+json' } });
-    if (!answer.ok) return;
-    const data = await answer.json();
-    const version = /(\d+\.\d+(?:\.\d+)?)/.exec(data.tag_name || '')?.[1];
-    const file = data.assets?.find((asset) => asset.name === 'Rain-Setup.exe');
-    if (!version || !file) return;
-    write('[data-version]', `Version ${version}`);
-    write('[data-size]', `${Math.round(file.size / 1e6)} MB`);
-    write('[data-date]', new Date(data.published_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }));
-    if (!newer(SCREENS, version)) write('#logNote', `Rain ${version} is the current version. If Rain is already installed, it updates by itself.`);
-  };
-  // only when the visitor gets near the sections that need it
-  const watch = new IntersectionObserver((entries) => {
-    if (!entries.some((entry) => entry.isIntersecting)) return;
-    watch.disconnect();
-    load().catch(() => {});
-  }, { rootMargin: '800px' });
-  ['updates', 'download'].forEach((id) => watch.observe(document.getElementById(id)));
+  // dates written in the page gain their year once it is over
+  document.querySelectorAll('#log time').forEach((time) => { time.firstChild.data = `${day(new Date(time.dateTime))} `; });
+  // once the page is quiet, long before the list is on screen: nothing moves under the visitor
+  const start = () => (window.requestIdleCallback || setTimeout)(() => load().catch(() => {}));
+  if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
 
   const got = document.getElementById('got');
   const windows = /Windows/i.test(navigator.userAgent);
